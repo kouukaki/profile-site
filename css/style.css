@@ -1,0 +1,670 @@
+/* ----------------------------------------------------------
+WEBフォント読み込み設定
+----------------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css?family=Lato:400,700&display=swap");
+@import url("https://fonts.googleapis.com/earlyaccess/notosansjp.css");
+
+/* ----------------------------------------------------------
+基本設定（雑誌風：直角・余白・タイポ）
+----------------------------------------------------------- */
+html {
+  font-size: 62.5%;
+  /* 10px */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Lato, "Noto Sans JP", sans-serif;
+  color: #111;
+  background: #fff;
+  letter-spacing: 0.04em;
+  line-height: 1.8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+.section {
+  padding: 9rem 0;
+}
+
+/* アンカー位置：固定ヘッダーに隠れない */
+section[id] {
+  scroll-margin-top: 110px;
+}
+
+/* wrapper：1040px維持＋中央 */
+.wrapper {
+  width: 1040px;
+  margin: 0 auto;
+}
+
+/* ----------------------------------------------------------
+セクション見出し（雑誌っぽい）
+----------------------------------------------------------- */
+.section__head {
+  margin: 0 0 3.6rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.section__title {
+  margin: 0 0 0.8rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.section__sub {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #666;
+  letter-spacing: 0.12em;
+}
+
+/* ----------------------------------------------------------
+ヘッダー & ナビゲーション（固定・直角・細線）
+----------------------------------------------------------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1040px;
+  padding: 2.2rem 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+/* タイトル・ロゴ */
+.header__title {
+  width: auto;
+}
+
+.header__title a {
+  color: #111;
+}
+
+.header__title a:hover {
+  opacity: 0.7;
+}
+
+.header__title h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* ナビ */
+.header__navigation {
+  width: auto;
+}
+
+.header__navigation ul {
+  display: flex;
+  gap: 2.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__navigation li a {
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 0.6rem;
+}
+
+/* 雑誌風：細い下線 */
+.header__navigation li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.2rem;
+  width: 100%;
+  height: 1px;
+  background: #111;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: 0.25s;
+}
+
+.header__navigation li a:hover {
+  opacity: 0.7;
+}
+
+.header__navigation li a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ----------------------------------------------------------
+メインビジュアル（上に余白：固定ヘッダー分）
+----------------------------------------------------------- */
+#mainvisual.section {
+  padding-top: 13rem;
+  /* header被り回避 */
+}
+
+.mainvisual {
+  width: 1040px;
+}
+
+.mainvisual img {
+  width: 100%;
+  display: block;
+}
+
+/* HEROテキスト（新HTML用・不要ならHTML側消してOK） */
+.hero__text {
+  margin-top: 2.4rem;
+}
+
+/* HERO：杂志封面小装饰 */
+.hero__text {
+  position: relative;
+  padding-top: 2.2rem;
+}
+
+.hero__text::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 1px;
+  background: #111;
+}
+
+
+.hero__eyebrow {
+  margin: 0 0 0.8rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.hero__headline {
+  margin: 0 0 1.2rem;
+  font-size: 3.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+
+.hero__lead {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #444;
+  letter-spacing: 0.08em;
+}
+
+/* ----------------------------------------------------------
+プロフィール（直角・薄グレー・線）
+----------------------------------------------------------- */
+.profile {
+  width: 1040px;
+  background-color: #f6f6f6;
+  display: flex;
+  justify-content: space-around;
+  padding: 4.4rem 0;
+  border-top: 1px solid #e6e6e6;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+/* 新HTML用（profile見出し） */
+.profile__name {
+  margin: 0 0 1.2rem;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #111;
+}
+
+.profile__label {
+  margin: 0 0 1.2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.profile__meta {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 3rem;
+  color: #444;
+}
+
+.profile__mail {
+  border-bottom: 1px solid #111;
+}
+
+.profile__mail:hover {
+  opacity: 0.7;
+}
+
+/* 旧HTML互換（h2/h3/pが残っても崩れないように） */
+.profile h2 {
+  margin: 0 0 1rem;
+  font-size: 3.2rem;
+  letter-spacing: 0.1rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.profile h3 {
+  margin: 0 0 1.2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.profile p {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 3rem;
+  color: #444;
+}
+
+.profile__content__left {
+  width: 40%;
+  margin: 0 5rem 0 10rem;
+}
+
+.profile__content__right {
+  width: 60%;
+  margin: 0 10rem 0 5rem;
+}
+
+/* 経歴リスト */
+.profile__content__right ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile__content__right li {
+  padding: 1.4rem 0;
+  display: flex;
+  justify-content: flex-start;
+  border-top: 1px solid #e2e2e2;
+}
+
+.profile__content__right li:first-child {
+  border-top: 1px solid #d8d8d8;
+}
+
+.profile__content__right .year {
+  width: 25%;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #666;
+  font-weight: bold;
+  letter-spacing: 0.18em;
+}
+
+.profile__content__right .text {
+  width: 75%;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+/* ----------------------------------------------------------
+WORKS（雑誌風：画像＋下に情報）
+※ 新HTML：.feature__info / .feature__title / .feature__tag
+----------------------------------------------------------- */
+.feature {
+  width: 1040px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.feature__item {
+  width: 518px;
+  margin-bottom: 5.2rem;
+}
+
+.feature__link {
+  display: block;
+  position: relative;
+}
+
+/* 画像は直角、hoverは軽く暗くするだけ */
+.feature__link img {
+  width: 100%;
+  display: block;
+  transition: 0.35s;
+}
+
+.feature__link:hover img {
+  opacity: 0.85;
+}
+
+/* 新HTMLの下情報 */
+.feature__info {
+  margin-top: 1.4rem;
+}
+
+.feature__title {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 0.18em;
+  color: #111;
+}
+
+.feature__tag {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #666;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* 小さい線（雑誌っぽい） */
+.feature__title::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: #111;
+  margin-top: 1rem;
+  opacity: 0.9;
+}
+
+/* 旧HTMLのoverlay（もし残ってても見えないように） */
+.feature__caption {
+  display: none;
+}
+
+/* ----------------------------------------------------------
+フッター（直角・線・SNSはシンプル）
+----------------------------------------------------------- */
+.footer {
+  width: 1040px;
+  text-align: left;
+  padding: 6rem 0 10%;
+  border-top: 1px solid #e6e6e6;
+}
+
+.footer__inner {
+  padding-top: 1rem;
+}
+
+.footer__name {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 0.18em;
+}
+
+.footer__mail a {
+  border-bottom: 1px solid #111;
+}
+
+.footer__mail a:hover {
+  opacity: 0.7;
+}
+
+.footer__sns {
+  margin: 2rem 0 2rem;
+  padding: 0;
+  display: flex;
+  gap: 1.6rem;
+  list-style: none;
+}
+
+.footer__sns li {
+  font-size: 2rem;
+}
+
+.footer__sns a:hover {
+  opacity: 0.6;
+}
+
+.footer__copy {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #666;
+  letter-spacing: 0.12em;
+}
+
+/* 旧HTML互換（h2/p/ulが残ってもOK） */
+.footer h2 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #111;
+  letter-spacing: 0.28em;
+}
+
+.footer p {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+  color: #444;
+}
+
+.footer a:hover {
+  opacity: 0.7;
+}
+
+.footer ul {
+  margin: 1.8rem 0;
+  padding: 0;
+  display: flex;
+  gap: 1.6rem;
+  list-style: none;
+  width: auto;
+}
+
+/* ----------------------------------------------------------
+作品詳細ページ（直角・線・薄グレー）
+----------------------------------------------------------- */
+.work__detail {
+  width: 1040px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.work__image {
+  margin: 0;
+  width: 60%;
+}
+
+.work__image img {
+  margin-bottom: 2rem;
+  width: 100%;
+  display: block;
+}
+
+.detail__content {
+  margin: 0;
+  width: 33%;
+  height: auto;
+  background-color: #f6f6f6;
+  padding: 4%;
+  align-self: flex-start;
+  border-left: 1px solid #e6e6e6;
+}
+
+.detail__content h2 {
+  margin: 0 0 2.4rem;
+  font-size: 2.2rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: #111;
+}
+
+.detail__content h3 {
+  margin: 0 0 0.8rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.detail__content p {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+.detail__content ul {
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail__content ul li {
+  margin-bottom: 1.4rem;
+}
+
+/* ボタン：直角・シンプル */
+.btn {
+  margin-top: 2rem;
+  padding: 1.2rem 1.6rem;
+  width: 100%;
+  display: inline-block;
+  background-color: #111;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn:hover,
+.btn:focus {
+  opacity: 0.85;
+}
+
+/* ----------------------------------------------------------
+レスポンシブ（最低限）
+----------------------------------------------------------- */
+@media (max-width: 1080px) {
+
+  .wrapper,
+  .header,
+  .mainvisual,
+  .profile,
+  .feature,
+  .footer,
+  .work__detail {
+    width: 92%;
+  }
+
+  .header {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .feature__item {
+    width: 48%;
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding: 7rem 0;
+  }
+
+  .header {
+    padding: 1.6rem 0;
+  }
+
+  .header__navigation ul {
+    gap: 1.4rem;
+  }
+
+  .profile {
+    flex-direction: column;
+    gap: 3rem;
+    padding: 3.2rem 0;
+  }
+
+  .profile__content__left,
+  .profile__content__right {
+    width: auto;
+    margin: 0 2rem;
+  }
+
+  .feature__item {
+    width: 100%;
+  }
+
+  .work__detail {
+    flex-direction: column;
+    gap: 2.4rem;
+  }
+
+  .work__image,
+  .detail__content {
+    width: 100%;
+  }
+
+  .detail__content {
+    border-left: none;
+    border-top: 1px solid #e6e6e6;
+  }
+
+  #mainvisual.section {
+    padding-top: 12rem;
+  }
+
+  .hero__headline {
+    font-size: 2.6rem;
+  }
+}
+
+/* 轻微颗粒质感（非常轻） */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.section__sub {
+  text-align: right;
+}
